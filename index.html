@@ -16,7 +16,7 @@
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font-family:ui-rounded,-apple-system,system-ui,sans-serif}
 main{max-width:760px;margin:auto;padding:calc(env(safe-area-inset-top) + 14px) 8px 20px}
-h1{margin:0;font-size:30px;font-weight:900;font-style:italic}
+h1{margin:0;font-size:30px;font-weight:900;font-family:ui-serif,"New York",Georgia,serif}
 #sword{display:block;width:100%;overflow:visible}
 #aura{opacity:0;transition:opacity .8s}
 .awake #aura{opacity:1;animation:pulse 2s ease-in-out infinite}
@@ -51,7 +51,7 @@ dialog{width:min(92vw,360px);background:var(--card);color:var(--text);border:1px
 dialog::backdrop{background:#000b}
 .row{display:flex;justify-content:center;align-items:center;gap:14px;margin:14px 0}
 dialog #dOk{width:100%;margin-bottom:8px;background:var(--gold);color:#231a00;font-weight:800}
-body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(1.5px 1.5px at 20px 30px,#fff,#0000) 0 0/97px 113px,radial-gradient(1px 1px at 60px 80px,#fff,#0000) 0 0/131px 149px,linear-gradient(#1b0f4a,#6b2a8f 50%,#d9609f)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:#0c0820 url(fond.jpg) center/cover}
 .top{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
 .dock{position:sticky;bottom:0;z-index:2;margin:10px -8px 0;padding:8px 14px calc(env(safe-area-inset-bottom) + 4px);background:#140b33f2;border-radius:18px 18px 0 0}
 .dock #sword{max-width:330px;margin:auto}.dock .score{margin:2px 0 0;color:#fff}
@@ -60,10 +60,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-grad
 <body>
 <main>
 <div class="top"><h1>Bingo 2027</h1>
-<svg width="130" height="110" viewBox="0 0 130 110" aria-hidden="true">
-<path d="M8 68L122 68L96 84L76 108L58 90L30 86Z" fill="#4b3a6e"/><path d="M8 68Q65 56 122 68Q65 78 8 68Z" fill="#8fe3c0"/>
-<path d="M42 44H92V68H42Z" fill="#fff1d6"/><path d="M28 46Q50 40 67 20Q84 40 106 46Z" fill="#12a5b5"/><path d="M60 52H74V68H60Z" fill="#7a2d45"/>
-<path d="M104 70Q112 80 108 108" fill="none" stroke="#a9ecff" stroke-width="5"/></svg></div>
+<img src="ile.png" alt="" width="130" height="110"></div>
 <section id="board" aria-label="Grille de bingo"></section>
 <div class="dock">
 <svg id="sword" viewBox="0 0 360 100" role="img" aria-label="Épée de progression">
@@ -71,17 +68,20 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-grad
   <clipPath id="clip"><path d="M88 40L322 34L356 50L322 66L88 60Z"/></clipPath>
   <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff6b0"/><stop offset=".5" stop-color="#ffd23f"/><stop offset="1" stop-color="#f08c00"/></linearGradient>
   <radialGradient id="glow"><stop stop-color="#ffd23f" stop-opacity=".6"/><stop offset="1" stop-color="#ffd23f" stop-opacity="0"/></radialGradient>
+ <linearGradient id="steel" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#e9eef2"/><stop offset=".45" stop-color="#8d979f"/><stop offset=".5" stop-color="#3d454d"/><stop offset=".8" stop-color="#7b858e"/><stop offset="1" stop-color="#c6ced4"/></linearGradient>
+  <linearGradient id="brass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f7e3a1"/><stop offset=".4" stop-color="#b08a35"/><stop offset=".7" stop-color="#5c4316"/><stop offset="1" stop-color="#c9a44c"/></linearGradient>
+  <linearGradient id="leather" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#7a4a32"/><stop offset="1" stop-color="#26130c"/></linearGradient>
  </defs>
  <ellipse id="aura" cx="200" cy="50" rx="200" ry="48" fill="url(#glow)"/>
- <path d="M88 40L322 34L356 50L322 66L88 60Z" fill="#56656b"/>
- <rect id="light" x="88" y="30" width="0" height="40" fill="url(#gold)" clip-path="url(#clip)"/>
+ <path d="M88 40L322 34L356 50L322 66L88 60Z" fill="url(#steel)"/>
+ <rect id="light" opacity=".82" x="88" y="30" width="0" height="40" fill="url(#gold)" clip-path="url(#clip)"/>
  <path d="M88 40L322 34L356 50L322 66L88 60Z M92 50H340" fill="none" stroke="#dfe8ea" stroke-width="2"/>
  <g stroke="#000" stroke-width="2">
-  <rect x="24" y="43" width="50" height="14" fill="#8c2f39"/>
-  <path d="M32 43l8 14M46 43l8 14M60 43l8 14" stroke="#ffd23f"/>
-  <circle cx="17" cy="50" r="10" fill="#d9a520"/>
-  <path d="M70 40Q74 22 98 16Q86 32 90 50Q86 68 98 84Q74 78 70 60Z" fill="#d9a520"/>
-  <path d="M80 42l7 8-7 8-7-8Z" fill="#35d0ba"/>
+  <rect x="24" y="43" width="50" height="14" fill="url(#leather)"/>
+  <path d="M32 43l8 14M46 43l8 14M60 43l8 14" stroke="#1a0d08"/>
+  <circle cx="17" cy="50" r="10" fill="url(#brass)"/>
+  <path d="M70 40Q74 22 98 16Q86 32 90 50Q86 68 98 84Q74 78 70 60Z" fill="url(#brass)"/>
+  <path d="M80 42l7 8-7 8-7-8Z" fill="#1f6f68"/>
  </g>
  <g>
   <circle class="spark" cx="130" cy="34" r="2"/><circle class="spark" cx="190" cy="68" r="3" style="animation-delay:.4s"/>
