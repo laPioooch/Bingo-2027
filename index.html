@@ -15,8 +15,8 @@
 :root{--bg:#07130f;--card:#10231c;--line:#244135;--text:#f2f6f0;--muted:#9db3a7;--gold:#ffd23f}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font-family:ui-rounded,-apple-system,system-ui,sans-serif}
-main{max-width:760px;margin:auto;padding:calc(env(safe-area-inset-top) + 14px) 8px calc(env(safe-area-inset-bottom) + 30px)}
-h1{margin:0;text-align:center;font-size:30px;font-weight:900;font-style:italic}
+main{max-width:760px;margin:auto;padding:calc(env(safe-area-inset-top) + 14px) 8px 20px}
+h1{margin:0;font-size:30px;font-weight:900;font-style:italic}
 #sword{display:block;width:100%;overflow:visible}
 #aura{opacity:0;transition:opacity .8s}
 .awake #aura{opacity:1;animation:pulse 2s ease-in-out infinite}
@@ -42,7 +42,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .reward{padding:8px 3px;border:1px dashed var(--line);border-radius:10px;text-align:center;font-size:10.5px;font-weight:700}
 .reward span{display:block;font-size:26px}
 .reward.open{background:var(--gold);color:#231a00;border:1px solid var(--gold)}
-.ultimate{margin-top:14px;padding:14px;border:2px solid var(--line);border-radius:14px;text-align:center}
+.ultimate{background:#140b33e6;margin-top:14px;padding:14px;border:2px solid var(--line);border-radius:14px;text-align:center}
 .ultimate.open{border-color:var(--gold);box-shadow:0 0 22px #ffd23f66}
 .ultimate p{margin:4px 0 0;color:var(--muted);font-size:13px}
 .actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:18px}
@@ -51,11 +51,21 @@ dialog{width:min(92vw,360px);background:var(--card);color:var(--text);border:1px
 dialog::backdrop{background:#000b}
 .row{display:flex;justify-content:center;align-items:center;gap:14px;margin:14px 0}
 dialog #dOk{width:100%;margin-bottom:8px;background:var(--gold);color:#231a00;font-weight:800}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(1.5px 1.5px at 20px 30px,#fff,#0000) 0 0/97px 113px,radial-gradient(1px 1px at 60px 80px,#fff,#0000) 0 0/131px 149px,linear-gradient(#1b0f4a,#6b2a8f 50%,#d9609f)}
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.dock{position:sticky;bottom:0;z-index:2;margin:10px -8px 0;padding:8px 14px calc(env(safe-area-inset-bottom) + 4px);background:#140b33f2;border-radius:18px 18px 0 0}
+.dock #sword{max-width:330px;margin:auto}.dock .score{margin:2px 0 0;color:#fff}
 </style>
 </head>
 <body>
 <main>
-<h1>Bingo 2027</h1>
+<div class="top"><h1>Bingo 2027</h1>
+<svg width="130" height="110" viewBox="0 0 130 110" aria-hidden="true">
+<path d="M8 68L122 68L96 84L76 108L58 90L30 86Z" fill="#4b3a6e"/><path d="M8 68Q65 56 122 68Q65 78 8 68Z" fill="#8fe3c0"/>
+<path d="M42 44H92V68H42Z" fill="#fff1d6"/><path d="M28 46Q50 40 67 20Q84 40 106 46Z" fill="#12a5b5"/><path d="M60 52H74V68H60Z" fill="#7a2d45"/>
+<path d="M104 70Q112 80 108 108" fill="none" stroke="#a9ecff" stroke-width="5"/></svg></div>
+<section id="board" aria-label="Grille de bingo"></section>
+<div class="dock">
 <svg id="sword" viewBox="0 0 360 100" role="img" aria-label="Épée de progression">
  <defs>
   <clipPath id="clip"><path d="M88 40L322 34L356 50L322 66L88 60Z"/></clipPath>
@@ -79,7 +89,7 @@ dialog #dOk{width:100%;margin-bottom:8px;background:var(--gold);color:#231a00;fo
  </g>
 </svg>
 <p class="score" id="score" aria-live="polite"></p>
-<section id="board" aria-label="Grille de bingo"></section>
+</div>
 <section class="ultimate" id="ultimate"><strong>🏆 Objectif final : s’offrir une épée</strong><p id="ultimateText"></p></section>
 <div class="actions">
  <button id="exportBtn">Exporter ma sauvegarde</button><button id="importBtn">Importer une sauvegarde</button><button id="resetBtn">Réinitialiser</button>
