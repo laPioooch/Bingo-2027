@@ -55,6 +55,20 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:#0c0820 url
 .top{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
 .dock{position:sticky;bottom:0;z-index:2;margin:10px -8px 0;padding:8px 14px calc(env(safe-area-inset-bottom) + 4px);background:#140b33f2;border-radius:18px 18px 0 0}
 .dock #sword{max-width:330px;margin:auto}.dock .score{margin:2px 0 0;color:#fff}
+/* Style sobre, effet verre */
+body::before{filter:saturate(.45) brightness(.7)}
+h1{font-family:-apple-system,system-ui,sans-serif;font-style:normal;font-weight:300;letter-spacing:.02em}
+.top img{filter:saturate(.35) brightness(.85);opacity:.8}
+.tile,.reward,.actions button,.ultimate,.dock,dialog{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 6px 18px rgba(0,0,0,.25);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4)}
+.tile,.reward{border-radius:18px}
+.tile{border-top-width:1px;border-top-color:rgba(255,255,255,.35)}
+.tile.done{background:rgba(232,194,110,.22);border-color:rgba(240,205,125,.7)}
+.icon{filter:grayscale(1) brightness(1.6);opacity:.8}
+.cat{font-weight:600}.cat::before{content:"● ";font-size:7px}
+.reward.open{background:rgba(240,205,125,.85)}
+dialog{background:rgba(30,30,42,.85)}
+.dock{margin:12px -6px 0;padding:18px 6px calc(env(safe-area-inset-bottom) + 8px);background:rgba(20,20,32,.55);border-radius:24px 24px 0 0}
+.dock #sword{max-width:none}
 </style>
 </head>
 <body>
@@ -63,30 +77,22 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:#0c0820 url
 <img src="ile.png" alt="" width="130" height="110"></div>
 <section id="board" aria-label="Grille de bingo"></section>
 <div class="dock">
-<svg id="sword" viewBox="0 0 360 100" role="img" aria-label="Épée de progression">
+<svg id="sword" viewBox="0 0 360 44" role="img" aria-label="Épée de progression">
  <defs>
-  <clipPath id="clip"><path d="M88 40L322 34L356 50L322 66L88 60Z"/></clipPath>
-  <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff6b0"/><stop offset=".5" stop-color="#ffd23f"/><stop offset="1" stop-color="#f08c00"/></linearGradient>
-  <radialGradient id="glow"><stop stop-color="#ffd23f" stop-opacity=".6"/><stop offset="1" stop-color="#ffd23f" stop-opacity="0"/></radialGradient>
- <linearGradient id="steel" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#e9eef2"/><stop offset=".45" stop-color="#8d979f"/><stop offset=".5" stop-color="#3d454d"/><stop offset=".8" stop-color="#7b858e"/><stop offset="1" stop-color="#c6ced4"/></linearGradient>
-  <linearGradient id="brass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f7e3a1"/><stop offset=".4" stop-color="#b08a35"/><stop offset=".7" stop-color="#5c4316"/><stop offset="1" stop-color="#c9a44c"/></linearGradient>
-  <linearGradient id="leather" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#7a4a32"/><stop offset="1" stop-color="#26130c"/></linearGradient>
+  <clipPath id="clip"><path d="M52 17L332 18.5L357 22L332 25.5L52 27Z"/></clipPath>
+  <linearGradient id="steel" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f1f4f6"/><stop offset=".49" stop-color="#8b949d"/><stop offset=".51" stop-color="#4a525b"/><stop offset="1" stop-color="#b9c1c8"/></linearGradient>
+  <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff8dc"/><stop offset=".5" stop-color="#f0c96a"/><stop offset="1" stop-color="#b8862f"/></linearGradient>
+  <radialGradient id="glow"><stop stop-color="#ffdc85" stop-opacity=".55"/><stop offset="1" stop-color="#ffdc85" stop-opacity="0"/></radialGradient>
  </defs>
- <ellipse id="aura" cx="200" cy="50" rx="200" ry="48" fill="url(#glow)"/>
- <path d="M88 40L322 34L356 50L322 66L88 60Z" fill="url(#steel)"/>
- <rect id="light" opacity=".82" x="88" y="30" width="0" height="40" fill="url(#gold)" clip-path="url(#clip)"/>
- <path d="M88 40L322 34L356 50L322 66L88 60Z M92 50H340" fill="none" stroke="#dfe8ea" stroke-width="2"/>
- <g stroke="#000" stroke-width="2">
-  <rect x="24" y="43" width="50" height="14" fill="url(#leather)"/>
-  <path d="M32 43l8 14M46 43l8 14M60 43l8 14" stroke="#1a0d08"/>
-  <circle cx="17" cy="50" r="10" fill="url(#brass)"/>
-  <path d="M70 40Q74 22 98 16Q86 32 90 50Q86 68 98 84Q74 78 70 60Z" fill="url(#brass)"/>
-  <path d="M80 42l7 8-7 8-7-8Z" fill="#1f6f68"/>
- </g>
- <g>
-  <circle class="spark" cx="130" cy="34" r="2"/><circle class="spark" cx="190" cy="68" r="3" style="animation-delay:.4s"/>
-  <circle class="spark" cx="250" cy="32" r="2.5" style="animation-delay:.9s"/><circle class="spark" cx="320" cy="62" r="2" style="animation-delay:1.3s"/>
- </g>
+ <ellipse id="aura" cx="205" cy="22" rx="175" ry="22" fill="url(#glow)"/>
+ <path d="M52 17L332 18.5L357 22L332 25.5L52 27Z" fill="url(#steel)" opacity=".75"/>
+ <rect id="light" x="52" y="10" width="0" height="24" fill="url(#gold)" clip-path="url(#clip)"/>
+ <path d="M52 17L332 18.5L357 22L332 25.5L52 27ZM55 22H338" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width=".6"/>
+ <rect x="11" y="19" width="35" height="6" rx="1.5" fill="#2a211d"/>
+ <path d="M16 19l4 6M23 19l4 6M30 19l4 6M37 19l4 6" stroke="#6d5a4c" stroke-width="1"/>
+ <circle cx="8" cy="22" r="4.5" fill="url(#steel)"/>
+ <path d="M45 6Q49 4 53 6L51 18V26L53 38Q49 40 45 38L47 26V18Z" fill="url(#steel)"/>
+ <circle class="spark" cx="120" cy="12" r="1.2"/><circle class="spark" cx="215" cy="32" r="1.5" style="animation-delay:.6s"/><circle class="spark" cx="300" cy="11" r="1.2" style="animation-delay:1.2s"/>
 </svg>
 <p class="score" id="score" aria-live="polite"></p>
 </div>
@@ -152,7 +158,7 @@ function render(){
   const open=col===5;
   board.append(el("div","reward"+(open?" open":""),`<span>${open?"🎁":"🔒"}</span>${reward}`));
  });
- $("light").setAttribute("width",268*n/20);
+ $("light").setAttribute("width",305*n/20);
  $("score").textContent=`${n}/20 objectifs, ${n*5} %`;
  $("sword").classList.toggle("awake",n===20);
  if(last!==null&&n>last&&n%5===0){const s=$("sword");s.classList.remove("flash");s.getBoundingClientRect();s.classList.add("flash")}
