@@ -1,168 +1,192 @@
 <!doctype html>
 <html lang="fr">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#17251f">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="Bingo 2027">
-  <link rel="manifest" href="./manifest.webmanifest">
-  <link rel="apple-touch-icon" href="./icon-192.png">
-  <title>Mon Bingo 2027</title>
-  <style>
-    :root{--ink:#17251f;--muted:#66736c;--paper:#f6f5ef;--card:#fff;--line:#e4e6df;--accent:#d8f36a;--gold:#e7b95d}
-    *{box-sizing:border-box} body{margin:0;background:var(--paper);color:var(--ink);font-family:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-    header{background:var(--ink);color:white;padding:28px 18px 24px;border-radius:0 0 26px 26px}
-    .wrap{max-width:980px;margin:auto;padding:0 16px}
-    .eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#c5d0c8;font-weight:700}
-    h1{font-size:clamp(32px,7vw,52px);line-height:1;margin:10px 0 8px;letter-spacing:-.05em}
-    header p{color:#d2dbd4;margin:0;font-size:14px}
-    .stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
-    .stat{background:#26382f;border:1px solid #405248;border-radius:16px;padding:12px 14px}
-    .stat strong{display:block;font-size:24px}.stat span{font-size:12px;color:#c5d0c8}
-    main{max-width:980px;margin:22px auto 60px;padding:0 16px}
-    .progress-head{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:700;margin-bottom:8px}
-    .track{height:10px;background:#e4e7df;border-radius:99px;overflow:hidden}.fill{height:100%;width:0;background:#77964b;border-radius:99px;transition:width .2s}
-    .intro{font-size:13px;color:var(--muted);margin:18px 0 14px}
-    .board{display:grid;gap:12px}
-    .bingo-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr)) minmax(125px,.8fr);gap:8px;align-items:stretch}
-    .tile{position:relative;background:var(--card);border:1px solid var(--line);border-radius:14px;min-height:145px;padding:12px 10px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 2px 8px #17251f08}
-    .tile.done{background:#f0f6e5;border-color:#a9c27e}
-    .tile.done .goal{text-decoration:line-through;text-decoration-color:#879b6e}
-    .tile-top{display:flex;justify-content:space-between;align-items:center;gap:4px}
-    .num{font-size:10px;color:#89938d;font-weight:800;letter-spacing:.08em}
-    .difficulty{font-size:9px;font-weight:800;border-radius:99px;padding:4px 6px;background:#f0f0eb;color:#66736c}
-    .goal{font-size:13px;line-height:1.28;font-weight:700;margin:10px 0}
-    .tile-bottom{display:flex;align-items:center;justify-content:space-between;gap:6px}
-    .check{width:26px;height:26px;border:1.5px solid #b8c0b9;border-radius:8px;background:white;display:grid;place-items:center;cursor:pointer;color:transparent;font-size:16px;flex-shrink:0}
-    .done .check{background:#77964b;border-color:#77964b;color:white}
-    .counter{display:flex;align-items:center;gap:5px;font-size:11px;font-weight:800}
-    .counter button{border:0;background:#e9eee2;border-radius:8px;width:25px;height:25px;font-size:17px;cursor:pointer;color:var(--ink)}
-    .reward{background:#26382f;color:white;border-radius:14px;padding:12px;display:flex;flex-direction:column;justify-content:space-between;min-height:145px;border:1px solid #405248}
-    .reward.unlocked{background:#e8f2d8;color:var(--ink);border-color:#a9c27e}
-    .reward small{font-size:9px;letter-spacing:.1em;text-transform:uppercase;font-weight:800;opacity:.75}
-    .reward strong{font-size:14px;line-height:1.25}
-    .lock{font-size:11px;opacity:.75}
-    .ultimate{margin-top:22px;padding:20px;border-radius:20px;background:#fff;border:1px solid var(--line);display:flex;gap:14px;align-items:center}
-    .sword{font-size:34px}.ultimate h2{font-size:18px;margin:0 0 4px}.ultimate p{margin:0;color:var(--muted);font-size:13px}
-    .ultimate.unlocked{background:#fff7e5;border-color:#e7b95d}
-    .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
-    .actions button{border:1px solid var(--line);background:white;border-radius:12px;padding:10px 13px;font-weight:700;color:var(--ink);cursor:pointer}
-    .foot{font-size:11px;color:var(--muted);line-height:1.5;margin:18px 2px}
-    @media(max-width:700px){.bingo-row{grid-template-columns:repeat(2,minmax(0,1fr))}.reward{grid-column:span 2;min-height:82px;flex-direction:row;align-items:center;gap:12px}.tile{min-height:132px}.goal{font-size:14px}}
-    @media(min-width:701px) and (max-width:900px){.bingo-row{grid-template-columns:repeat(5,minmax(0,1fr)) minmax(105px,.8fr)}.tile{padding:9px 7px}.goal{font-size:12px}}
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07130f">
+<meta name="color-scheme" content="dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Bingo 2027">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<title>Mon Bingo 2027</title>
+<style>
+:root{--bg:#07130f;--card:#10231c;--line:#244135;--text:#f2f6f0;--muted:#9db3a7;--gold:#ffd23f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:ui-rounded,-apple-system,system-ui,sans-serif}
+main{max-width:760px;margin:auto;padding:calc(env(safe-area-inset-top) + 14px) 8px calc(env(safe-area-inset-bottom) + 30px)}
+h1{margin:0;text-align:center;font-size:30px;font-weight:900;font-style:italic}
+#sword{display:block;width:100%;overflow:visible}
+#aura{opacity:0;transition:opacity .8s}
+.awake #aura{opacity:1;animation:pulse 2s ease-in-out infinite}
+#light{transition:width .9s ease}
+.spark{fill:var(--gold);opacity:0}
+.awake .spark{animation:spark 1.8s ease-out infinite}
+.flash{animation:flash .9s}
+@keyframes pulse{50%{opacity:.5}}
+@keyframes spark{20%{opacity:1}to{opacity:0;transform:translateY(-22px)}}
+@keyframes flash{35%{filter:brightness(1.9) drop-shadow(0 0 14px var(--gold))}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.score{text-align:center;color:var(--muted);font-size:13px;margin:0 0 14px}
+#board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(6,auto);grid-auto-flow:column;gap:6px}
+button{font:inherit;color:inherit;cursor:pointer}
+.tile{--c:#888;display:flex;flex-direction:column;align-items:center;gap:4px;padding:7px 3px;min-height:122px;background:var(--card);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:10px;text-align:center}
+.sport{--c:#3b9dff}.sante{--c:#ff5a5f}.exp{--c:#b57bff}.pro{--c:#3fd17a}
+.icon{font-size:24px;line-height:1.1}
+.cat{font-size:9px;font-weight:800;color:var(--c)}
+.goal{font-size:10.5px;line-height:1.2;font-weight:600;hyphens:auto;-webkit-hyphens:auto}
+.meta{margin-top:auto;font-size:10px;color:var(--muted)}
+.tile.done{background:#3a3010;border-color:var(--gold);border-top-color:var(--c)}
+.done .meta{color:var(--gold);font-weight:800}
+.reward{padding:8px 3px;border:1px dashed var(--line);border-radius:10px;text-align:center;font-size:10.5px;font-weight:700}
+.reward span{display:block;font-size:26px}
+.reward.open{background:var(--gold);color:#231a00;border:1px solid var(--gold)}
+.ultimate{margin-top:14px;padding:14px;border:2px solid var(--line);border-radius:14px;text-align:center}
+.ultimate.open{border-color:var(--gold);box-shadow:0 0 22px #ffd23f66}
+.ultimate p{margin:4px 0 0;color:var(--muted);font-size:13px}
+.actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:18px}
+.actions button,dialog button{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:11px 14px;min-height:44px}
+dialog{width:min(92vw,360px);background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:18px;padding:20px;text-align:center}
+dialog::backdrop{background:#000b}
+.row{display:flex;justify-content:center;align-items:center;gap:14px;margin:14px 0}
+dialog #dOk{width:100%;margin-bottom:8px;background:var(--gold);color:#231a00;font-weight:800}
+</style>
 </head>
 <body>
-<header><div class="wrap">
-  <div class="eyebrow">Mon tableau personnel</div>
-  <h1>Bingo 2027</h1>
-  <p>20 objectifs · 4 récompenses · une grande récompense finale</p>
-  <div class="stats">
-    <div class="stat"><strong id="count">0 / 20</strong><span>Objectifs validés</span></div>
-    <div class="stat"><strong id="percent">0 %</strong><span>Progression générale</span></div>
-  </div>
-</div></header>
 <main>
-  <div class="progress-head"><span>Ta progression</span><span id="progressLabel">0 sur 20</span></div>
-  <div class="track"><div class="fill" id="progressFill"></div></div>
-  <p class="intro">Coche une case quand tu as atteint ton objectif. Pour les objectifs à étapes, utilise les boutons + et −.</p>
-  <section class="board" id="board" aria-label="Grille de bingo"></section>
-  <section class="ultimate" id="ultimate">
-    <div class="sword">⚔️</div><div><h2>Récompense ultime</h2><p id="ultimateText">Termine les 20 objectifs pour débloquer ton épée.</p></div>
-  </section>
-  <div class="actions">
-    <button id="exportBtn">Exporter ma sauvegarde</button>
-    <button id="importBtn">Importer une sauvegarde</button>
-    <button id="resetBtn">Réinitialiser</button>
-    <input id="fileInput" type="file" accept="application/json" hidden>
-  </div>
-  <p class="foot">Ta progression est enregistrée sur cet appareil dans ton navigateur. Pense à exporter régulièrement une sauvegarde si tu changes de téléphone ou de navigateur.</p>
+<h1>Bingo 2027</h1>
+<svg id="sword" viewBox="0 0 360 100" role="img" aria-label="Épée de progression">
+ <defs>
+  <clipPath id="clip"><path d="M88 40L322 34L356 50L322 66L88 60Z"/></clipPath>
+  <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff6b0"/><stop offset=".5" stop-color="#ffd23f"/><stop offset="1" stop-color="#f08c00"/></linearGradient>
+  <radialGradient id="glow"><stop stop-color="#ffd23f" stop-opacity=".6"/><stop offset="1" stop-color="#ffd23f" stop-opacity="0"/></radialGradient>
+ </defs>
+ <ellipse id="aura" cx="200" cy="50" rx="200" ry="48" fill="url(#glow)"/>
+ <path d="M88 40L322 34L356 50L322 66L88 60Z" fill="#56656b"/>
+ <rect id="light" x="88" y="30" width="0" height="40" fill="url(#gold)" clip-path="url(#clip)"/>
+ <path d="M88 40L322 34L356 50L322 66L88 60Z M92 50H340" fill="none" stroke="#dfe8ea" stroke-width="2"/>
+ <g stroke="#000" stroke-width="2">
+  <rect x="24" y="43" width="50" height="14" fill="#8c2f39"/>
+  <path d="M32 43l8 14M46 43l8 14M60 43l8 14" stroke="#ffd23f"/>
+  <circle cx="17" cy="50" r="10" fill="#d9a520"/>
+  <path d="M70 40Q74 22 98 16Q86 32 90 50Q86 68 98 84Q74 78 70 60Z" fill="#d9a520"/>
+  <path d="M80 42l7 8-7 8-7-8Z" fill="#35d0ba"/>
+ </g>
+ <g>
+  <circle class="spark" cx="130" cy="34" r="2"/><circle class="spark" cx="190" cy="68" r="3" style="animation-delay:.4s"/>
+  <circle class="spark" cx="250" cy="32" r="2.5" style="animation-delay:.9s"/><circle class="spark" cx="320" cy="62" r="2" style="animation-delay:1.3s"/>
+ </g>
+</svg>
+<p class="score" id="score" aria-live="polite"></p>
+<section id="board" aria-label="Grille de bingo"></section>
+<section class="ultimate" id="ultimate"><strong>🏆 Objectif final : s’offrir une épée</strong><p id="ultimateText"></p></section>
+<div class="actions">
+ <button id="exportBtn">Exporter ma sauvegarde</button><button id="importBtn">Importer une sauvegarde</button><button id="resetBtn">Réinitialiser</button>
+ <input id="fileInput" type="file" accept=".json,application/json" hidden>
+</div>
 </main>
+<dialog id="sheet">
+ <div class="icon" id="dIcon"></div><p class="cat" id="dCat"></p><h2 id="dGoal"></h2><p id="dDiff"></p>
+ <div class="row" id="dCount"><button id="dMinus" aria-label="Diminuer">−</button><strong id="dVal"></strong><button id="dPlus" aria-label="Augmenter">+</button></div>
+ <button id="dOk"></button><button id="dClose">Fermer</button>
+</dialog>
 <script>
-const rows = [
-  {reward:"Journée spa / détente", goals:[
-    ["Voir un match du Real Madrid au Santiago Bernabéu","D"],
-    ["Rendez-vous chez le dentiste","E"],
-    ["Réaliser 30 tractions","D"],
-    ["Participer à un festival","M"],
-    ["Écouter des podcasts de philosophie","E"]
-  ]},
-  {reward:"Grand restaurant", goals:[
-    ["Faire un saut à l’élastique","D"],
-    ["Faire un bilan sanguin","E"],
-    ["S’inscrire au JJB","M"],
-    ["Découvrir un nouveau pays","D"],
-    ["Faire 3 randonnées","E","hikes",3]
-  ]},
-  {reward:"Week-end dans un parc d’attractions", goals:[
-    ["Arrêter la cigarette","D"],
-    ["Commencer à lire des livres religieux","M"],
-    ["Passer le SSIAP 2","D"],
-    ["Faire un restaurant par mois avec Ghita","M","restaurants",12],
-    ["Courir un semi-marathon","D"]
-  ]},
-  {reward:"Cadeau libre", goals:[
-    ["Rendez-vous chez l’ophtalmologue","E"],
-    ["Voir un match de rugby à Chaban-Delmas","M"],
-    ["Faire une sèche","D"],
-    ["Jeûne de 3 jours","D"],
-    ["S’inscrire chez les pompiers","M"]
-  ]}
-];
-const key="bingo2027-state-v1";
-let state=load();
-function load(){try{return JSON.parse(localStorage.getItem(key))||{done:{},counts:{hikes:0,restaurants:0}}}catch(e){return {done:{},counts:{hikes:0,restaurants:0}}}}
-function save(){localStorage.setItem(key,JSON.stringify(state));render()}
-function isDone(goal,i){if(goal[2]) return (state.counts[goal[2]]||0)>=goal[3];return !!state.done[i]}
-function render(){
- const board=document.getElementById("board");board.innerHTML="";
- let completed=0,idx=0;
- rows.forEach((row,r)=>{
-   const line=document.createElement("div");line.className="bingo-row";
-   row.goals.forEach(goal=>{
-     const id=idx++,done=isDone(goal,id);if(done)completed++;
-     const tile=document.createElement("article");tile.className="tile"+(done?" done":"");
-     const top=document.createElement("div");top.className="tile-top";
-     top.innerHTML=`<span class="num">${String(id+1).padStart(2,"0")}</span><span class="difficulty">${goal[1]==="E"?"FACILE":goal[1]==="M"?"MOYEN":"DIFFICILE"}</span>`;
-     const name=document.createElement("div");name.className="goal";name.textContent=goal[0];
-     const bottom=document.createElement("div");bottom.className="tile-bottom";
-     if(goal[2]){
-       const c=document.createElement("div");c.className="counter";
-       const minus=document.createElement("button");minus.textContent="−";minus.setAttribute("aria-label","Diminuer le compteur");
-       minus.onclick=()=>{state.counts[goal[2]]=Math.max(0,(state.counts[goal[2]]||0)-1);save()};
-       const val=document.createElement("span");val.textContent=`${state.counts[goal[2]]||0}/${goal[3]}`;
-       const plus=document.createElement("button");plus.textContent="+";plus.setAttribute("aria-label","Augmenter le compteur");
-       plus.onclick=()=>{state.counts[goal[2]]=Math.min(goal[3],(state.counts[goal[2]]||0)+1);save()};
-       c.append(minus,val,plus);bottom.append(c);
-     } else {const spacer=document.createElement("span");spacer.style.fontSize="10px";spacer.style.color="#89938d";spacer.textContent="À valider";bottom.append(spacer)}
-     const check=document.createElement("button");check.className="check";check.innerHTML="✓";check.setAttribute("aria-label",done?"Objectif validé":"Valider l’objectif");
-     check.onclick=()=>{if(goal[2]){if((state.counts[goal[2]]||0)>=goal[3])state.counts[goal[2]]=0;else state.counts[goal[2]]=goal[3]}else state.done[id]=!state.done[id];save()};
-     bottom.append(check);tile.append(top,name,bottom);line.append(tile);
-   });
-   const rowDone=row.goals.every((g,j)=>isDone(g,idx-5+j));
-   const reward=document.createElement("aside");reward.className="reward"+(rowDone?" unlocked":"");
-   const label=document.createElement("small");label.textContent=`Récompense · ligne ${r+1}`;
-   const title=document.createElement("strong");title.textContent=row.reward;
-   const status=document.createElement("span");status.className="lock";status.textContent=rowDone?"✓ Débloquée":"🔒 À débloquer";
-   reward.append(label,title,status);line.append(reward);board.append(line);
- });
- const pct=Math.round(completed/20*100);
- document.getElementById("count").textContent=`${completed} / 20`;
- document.getElementById("percent").textContent=pct+" %";
- document.getElementById("progressLabel").textContent=`${completed} sur 20`;
- document.getElementById("progressFill").style.width=pct+"%";
- const all=completed===20;document.getElementById("ultimate").classList.toggle("unlocked",all);
- document.getElementById("ultimateText").textContent=all?"Bravo ! Tu as terminé ton Bingo 2027 : ton épée est débloquée.":"Termine les 20 objectifs pour débloquer ton épée.";
+const CATS={s:["sport","Sport"],h:["sante","Santé"],x:["exp","Expérience"],p:["pro","Pro"]};
+const LEVELS={E:["●○○","Facile"],M:["●●○","Moyen"],D:["●●●","Difficile"]};
+const REWARDS=["Journée spa / détente","Grand restaurant","Week-end dans un parc d’attractions","Cadeau libre"];
+// [texte, difficulté, catégorie, icône, compteur, maximum] — ne pas changer l'ordre (sauvegardes)
+const GOALS=[
+["Voir un match du Real Madrid au Santiago Bernabéu","D","x","⚽"],
+["Rendez-vous chez le dentiste","E","h","🦷"],
+["Réaliser 30 tractions","D","s","💪"],
+["Participer à un festival","M","x","🎪"],
+["Écouter 12 podcasts de philosophie","E","x","🎧","podcasts",12],
+["Faire un saut à l’élastique","D","x","🪂"],
+["Faire un bilan sanguin","E","h","🩸"],
+["S’inscrire au JJB","M","s","🥋"],
+["Découvrir un nouveau pays","D","x","🌍"],
+["Faire 3 randonnées","E","s","🥾","hikes",3],
+["Arrêter la cigarette","D","h","🚭"],
+["Commencer à lire des livres religieux","M","x","📖"],
+["Passer le SSIAP 2","D","p","🧯"],
+["Faire un restaurant par mois avec Ghita","M","x","🍽️","restaurants",12],
+["Courir un semi-marathon","D","s","🏃"],
+["Rendez-vous chez l’ophtalmologue","E","h","👁️"],
+["Voir un match de rugby à Chaban-Delmas","M","x","🏉"],
+["Faire une sèche","D","h","🥗"],
+["Jeûne de 3 jours","D","h","⏳"],
+["S’inscrire chez les pompiers","M","p","🚒"]];
+const KEY="bingo2027-state-v1", $=id=>document.getElementById(id);
+function normalize(d){
+ d=d||{};d.done=d.done||{};d.counts=d.counts||{};
+ d.counts.hikes=d.counts.hikes||0;d.counts.restaurants=d.counts.restaurants||0;
+ // Ancienne sauvegarde : un objectif podcasts déjà coché reste terminé
+ if(d.counts.podcasts==null)d.counts.podcasts=d.done[4]?12:0;
+ return d;
 }
-document.getElementById("exportBtn").onclick=()=>{
- const blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="sauvegarde-bingo-2027.json";a.click();URL.revokeObjectURL(a.href);
+let state,current=0,last=null;
+try{state=normalize(JSON.parse(localStorage.getItem(KEY)))}catch(e){state=normalize()}
+const isDone=i=>{const g=GOALS[i];return g[4]?state.counts[g[4]]>=g[5]:!!state.done[i]};
+function save(){localStorage.setItem(KEY,JSON.stringify(state));render()}
+function el(tag,cls,html){const e=document.createElement(tag);e.className=cls;e.innerHTML=html;return e}
+function render(){
+ const board=$("board");board.innerHTML="";let n=0;
+ REWARDS.forEach((reward,c)=>{
+  let col=0;
+  for(let i=c*5;i<c*5+5;i++){
+   const [text,lvl,cat,icon,key,max]=GOALS[i],done=isDone(i);if(done){n++;col++}
+   const b=el("button",`tile ${CATS[cat][0]}${done?" done":""}`,`<span class="icon">${icon}</span><span class="cat">${CATS[cat][1]}</span><span class="goal">${text}</span><span class="meta">${key?state.counts[key]+"/"+max+" ":""}${done?"✓ Fait":LEVELS[lvl][0]}</span>`);
+   b.onclick=()=>{current=i;fill();$("sheet").showModal()};board.append(b);
+  }
+  const open=col===5;
+  board.append(el("div","reward"+(open?" open":""),`<span>${open?"🎁":"🔒"}</span>${reward}`));
+ });
+ $("light").setAttribute("width",268*n/20);
+ $("score").textContent=`${n}/20 objectifs, ${n*5} %`;
+ $("sword").classList.toggle("awake",n===20);
+ if(last!==null&&n>last&&n%5===0){const s=$("sword");s.classList.remove("flash");s.getBoundingClientRect();s.classList.add("flash")}
+ last=n;
+ $("ultimate").classList.toggle("open",n===20);
+ $("ultimateText").textContent=n===20?"Bravo, ton Bingo 2027 est terminé : l’épée est à toi !":"Encore "+(20-n)+" objectif(s) à terminer.";
+}
+function fill(){
+ const [text,lvl,cat,icon,key,max]=GOALS[current];
+ $("dIcon").textContent=icon;$("dCat").textContent=CATS[cat][1];$("dCat").parentElement.className=CATS[cat][0];
+ $("dGoal").textContent=text;$("dDiff").textContent="Difficulté : "+LEVELS[lvl][1];
+ $("dCount").hidden=!key;$("dCount").style.display=key?"":"none";
+ if(key)$("dVal").textContent=state.counts[key]+" / "+max;
+ $("dOk").textContent=isDone(current)?"Annuler la validation":"Valider l’objectif";
+}
+function step(d){const [,,,,key,max]=GOALS[current];state.counts[key]=Math.min(max,Math.max(0,state.counts[key]+d));save();fill()}
+$("dMinus").onclick=()=>step(-1);$("dPlus").onclick=()=>step(1);
+$("dOk").onclick=()=>{
+ const [,,,,key,max]=GOALS[current],done=isDone(current);
+ if(key){
+  if(!confirm(done?"Remettre ce compteur à 0 ?":`Passer ce compteur à ${max}/${max} ?`))return;
+  state.counts[key]=done?0:max;
+ }else state.done[current]=!done;
+ save();$("sheet").close();
 };
-document.getElementById("importBtn").onclick=()=>document.getElementById("fileInput").click();
-document.getElementById("fileInput").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const data=JSON.parse(await f.text());if(!data.done||!data.counts)throw Error();state=data;save();alert("Sauvegarde importée !")}catch(err){alert("Ce fichier ne semble pas être une sauvegarde Bingo 2027 valide.")}e.target.value=""};
-document.getElementById("resetBtn").onclick=()=>{if(confirm("Réinitialiser tous tes objectifs et compteurs ? Cette action est définitive si tu n’as pas exporté de sauvegarde.")){state={done:{},counts:{hikes:0,restaurants:0}};save()}};
-if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}))}
+$("dClose").onclick=()=>$("sheet").close();
+$("exportBtn").onclick=async()=>{
+ const name="sauvegarde-bingo-2027.json",json=JSON.stringify(state,null,2);
+ const file=new File([json],name,{type:"application/json"});
+ if(navigator.canShare&&navigator.canShare({files:[file]})){
+  try{await navigator.share({files:[file]});return}catch(e){if(e.name==="AbortError")return}
+ }
+ const a=document.createElement("a");a.href=URL.createObjectURL(file);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000);
+};
+$("importBtn").onclick=()=>$("fileInput").click();
+$("fileInput").onchange=async e=>{
+ const f=e.target.files[0];if(!f)return;
+ try{const d=JSON.parse(await f.text());if(!d.done||!d.counts)throw 0;state=normalize(d);last=null;save();alert("Sauvegarde importée !")}
+ catch(err){alert("Ce fichier n’est pas une sauvegarde Bingo 2027 valide.")}
+ e.target.value="";
+};
+$("resetBtn").onclick=()=>{if(confirm("Réinitialiser tous les objectifs et compteurs ? Exporte d’abord une sauvegarde pour pouvoir revenir en arrière.")){state=normalize();last=null;save()}};
+if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
 render();
 </script>
-</body></html>
+</body>
+</html>
