@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#17251f">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Bingo 2027">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+  <title>Mon Bingo 2027</title>
+  <style>
+    :root{--ink:#17251f;--muted:#66736c;--paper:#f6f5ef;--card:#fff;--line:#e4e6df;--accent:#d8f36a;--gold:#e7b95d}
+    *{box-sizing:border-box} body{margin:0;background:var(--paper);color:var(--ink);font-family:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    header{background:var(--ink);color:white;padding:28px 18px 24px;border-radius:0 0 26px 26px}
+    .wrap{max-width:980px;margin:auto;padding:0 16px}
+    .eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#c5d0c8;font-weight:700}
+    h1{font-size:clamp(32px,7vw,52px);line-height:1;margin:10px 0 8px;letter-spacing:-.05em}
+    header p{color:#d2dbd4;margin:0;font-size:14px}
+    .stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
+    .stat{background:#26382f;border:1px solid #405248;border-radius:16px;padding:12px 14px}
+    .stat strong{display:block;font-size:24px}.stat span{font-size:12px;color:#c5d0c8}
+    main{max-width:980px;margin:22px auto 60px;padding:0 16px}
+    .progress-head{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:700;margin-bottom:8px}
+    .track{height:10px;background:#e4e7df;border-radius:99px;overflow:hidden}.fill{height:100%;width:0;background:#77964b;border-radius:99px;transition:width .2s}
+    .intro{font-size:13px;color:var(--muted);margin:18px 0 14px}
+    .board{display:grid;gap:12px}
+    .bingo-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr)) minmax(125px,.8fr);gap:8px;align-items:stretch}
+    .tile{position:relative;background:var(--card);border:1px solid var(--line);border-radius:14px;min-height:145px;padding:12px 10px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 2px 8px #17251f08}
+    .tile.done{background:#f0f6e5;border-color:#a9c27e}
+    .tile.done .goal{text-decoration:line-through;text-decoration-color:#879b6e}
+    .tile-top{display:flex;justify-content:space-between;align-items:center;gap:4px}
+    .num{font-size:10px;color:#89938d;font-weight:800;letter-spacing:.08em}
+    .difficulty{font-size:9px;font-weight:800;border-radius:99px;padding:4px 6px;background:#f0f0eb;color:#66736c}
+    .goal{font-size:13px;line-height:1.28;font-weight:700;margin:10px 0}
+    .tile-bottom{display:flex;align-items:center;justify-content:space-between;gap:6px}
+    .check{width:26px;height:26px;border:1.5px solid #b8c0b9;border-radius:8px;background:white;display:grid;place-items:center;cursor:pointer;color:transparent;font-size:16px;flex-shrink:0}
+    .done .check{background:#77964b;border-color:#77964b;color:white}
+    .counter{display:flex;align-items:center;gap:5px;font-size:11px;font-weight:800}
+    .counter button{border:0;background:#e9eee2;border-radius:8px;width:25px;height:25px;font-size:17px;cursor:pointer;color:var(--ink)}
+    .reward{background:#26382f;color:white;border-radius:14px;padding:12px;display:flex;flex-direction:column;justify-content:space-between;min-height:145px;border:1px solid #405248}
+    .reward.unlocked{background:#e8f2d8;color:var(--ink);border-color:#a9c27e}
+    .reward small{font-size:9px;letter-spacing:.1em;text-transform:uppercase;font-weight:800;opacity:.75}
+    .reward strong{font-size:14px;line-height:1.25}
+    .lock{font-size:11px;opacity:.75}
+    .ultimate{margin-top:22px;padding:20px;border-radius:20px;background:#fff;border:1px solid var(--line);display:flex;gap:14px;align-items:center}
+    .sword{font-size:34px}.ultimate h2{font-size:18px;margin:0 0 4px}.ultimate p{margin:0;color:var(--muted);font-size:13px}
+    .ultimate.unlocked{background:#fff7e5;border-color:#e7b95d}
+    .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+    .actions button{border:1px solid var(--line);background:white;border-radius:12px;padding:10px 13px;font-weight:700;color:var(--ink);cursor:pointer}
+    .foot{font-size:11px;color:var(--muted);line-height:1.5;margin:18px 2px}
+    @media(max-width:700px){.bingo-row{grid-template-columns:repeat(2,minmax(0,1fr))}.reward{grid-column:span 2;min-height:82px;flex-direction:row;align-items:center;gap:12px}.tile{min-height:132px}.goal{font-size:14px}}
+    @media(min-width:701px) and (max-width:900px){.bingo-row{grid-template-columns:repeat(5,minmax(0,1fr)) minmax(105px,.8fr)}.tile{padding:9px 7px}.goal{font-size:12px}}
+  </style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="eyebrow">Mon tableau personnel</div>
+  <h1>Bingo 2027</h1>
+  <p>20 objectifs · 4 récompenses · une grande récompense finale</p>
+  <div class="stats">
+    <div class="stat"><strong id="count">0 / 20</strong><span>Objectifs validés</span></div>
+    <div class="stat"><strong id="percent">0 %</strong><span>Progression générale</span></div>
+  </div>
+</div></header>
+<main>
+  <div class="progress-head"><span>Ta progression</span><span id="progressLabel">0 sur 20</span></div>
+  <div class="track"><div class="fill" id="progressFill"></div></div>
+  <p class="intro">Coche une case quand tu as atteint ton objectif. Pour les objectifs à étapes, utilise les boutons + et −.</p>
+  <section class="board" id="board" aria-label="Grille de bingo"></section>
+  <section class="ultimate" id="ultimate">
+    <div class="sword">⚔️</div><div><h2>Récompense ultime</h2><p id="ultimateText">Termine les 20 objectifs pour débloquer ton épée.</p></div>
+  </section>
+  <div class="actions">
+    <button id="exportBtn">Exporter ma sauvegarde</button>
+    <button id="importBtn">Importer une sauvegarde</button>
+    <button id="resetBtn">Réinitialiser</button>
+    <input id="fileInput" type="file" accept="application/json" hidden>
+  </div>
+  <p class="foot">Ta progression est enregistrée sur cet appareil dans ton navigateur. Pense à exporter régulièrement une sauvegarde si tu changes de téléphone ou de navigateur.</p>
+</main>
+<script>
+const rows = [
+  {reward:"Journée spa / détente", goals:[
+    ["Voir un match du Real Madrid au Santiago Bernabéu","D"],
+    ["Rendez-vous chez le dentiste","E"],
+    ["Réaliser 30 tractions","D"],
+    ["Participer à un festival","M"],
+    ["Écouter des podcasts de philosophie","E"]
+  ]},
+  {reward:"Grand restaurant", goals:[
+    ["Faire un saut à l’élastique","D"],
+    ["Faire un bilan sanguin","E"],
+    ["S’inscrire au JJB","M"],
+    ["Découvrir un nouveau pays","D"],
+    ["Faire 3 randonnées","E","hikes",3]
+  ]},
+  {reward:"Week-end dans un parc d’attractions", goals:[
+    ["Arrêter la cigarette","D"],
+    ["Commencer à lire des livres religieux","M"],
+    ["Passer le SSIAP 2","D"],
+    ["Faire un restaurant par mois avec Ghita","M","restaurants",12],
+    ["Courir un semi-marathon","D"]
+  ]},
+  {reward:"Cadeau libre", goals:[
+    ["Rendez-vous chez l’ophtalmologue","E"],
+    ["Voir un match de rugby à Chaban-Delmas","M"],
+    ["Faire une sèche","D"],
+    ["Jeûne de 3 jours","D"],
+    ["S’inscrire chez les pompiers","M"]
+  ]}
+];
+const key="bingo2027-state-v1";
+let state=load();
+function load(){try{return JSON.parse(localStorage.getItem(key))||{done:{},counts:{hikes:0,restaurants:0}}}catch(e){return {done:{},counts:{hikes:0,restaurants:0}}}}
+function save(){localStorage.setItem(key,JSON.stringify(state));render()}
+function isDone(goal,i){if(goal[2]) return (state.counts[goal[2]]||0)>=goal[3];return !!state.done[i]}
+function render(){
+ const board=document.getElementById("board");board.innerHTML="";
+ let completed=0,idx=0;
+ rows.forEach((row,r)=>{
+   const line=document.createElement("div");line.className="bingo-row";
+   row.goals.forEach(goal=>{
+     const id=idx++,done=isDone(goal,id);if(done)completed++;
+     const tile=document.createElement("article");tile.className="tile"+(done?" done":"");
+     const top=document.createElement("div");top.className="tile-top";
+     top.innerHTML=`<span class="num">${String(id+1).padStart(2,"0")}</span><span class="difficulty">${goal[1]==="E"?"FACILE":goal[1]==="M"?"MOYEN":"DIFFICILE"}</span>`;
+     const name=document.createElement("div");name.className="goal";name.textContent=goal[0];
+     const bottom=document.createElement("div");bottom.className="tile-bottom";
+     if(goal[2]){
+       const c=document.createElement("div");c.className="counter";
+       const minus=document.createElement("button");minus.textContent="−";minus.setAttribute("aria-label","Diminuer le compteur");
+       minus.onclick=()=>{state.counts[goal[2]]=Math.max(0,(state.counts[goal[2]]||0)-1);save()};
+       const val=document.createElement("span");val.textContent=`${state.counts[goal[2]]||0}/${goal[3]}`;
+       const plus=document.createElement("button");plus.textContent="+";plus.setAttribute("aria-label","Augmenter le compteur");
+       plus.onclick=()=>{state.counts[goal[2]]=Math.min(goal[3],(state.counts[goal[2]]||0)+1);save()};
+       c.append(minus,val,plus);bottom.append(c);
+     } else {const spacer=document.createElement("span");spacer.style.fontSize="10px";spacer.style.color="#89938d";spacer.textContent="À valider";bottom.append(spacer)}
+     const check=document.createElement("button");check.className="check";check.innerHTML="✓";check.setAttribute("aria-label",done?"Objectif validé":"Valider l’objectif");
+     check.onclick=()=>{if(goal[2]){if((state.counts[goal[2]]||0)>=goal[3])state.counts[goal[2]]=0;else state.counts[goal[2]]=goal[3]}else state.done[id]=!state.done[id];save()};
+     bottom.append(check);tile.append(top,name,bottom);line.append(tile);
+   });
+   const rowDone=row.goals.every((g,j)=>isDone(g,idx-5+j));
+   const reward=document.createElement("aside");reward.className="reward"+(rowDone?" unlocked":"");
+   const label=document.createElement("small");label.textContent=`Récompense · ligne ${r+1}`;
+   const title=document.createElement("strong");title.textContent=row.reward;
+   const status=document.createElement("span");status.className="lock";status.textContent=rowDone?"✓ Débloquée":"🔒 À débloquer";
+   reward.append(label,title,status);line.append(reward);board.append(line);
+ });
+ const pct=Math.round(completed/20*100);
+ document.getElementById("count").textContent=`${completed} / 20`;
+ document.getElementById("percent").textContent=pct+" %";
+ document.getElementById("progressLabel").textContent=`${completed} sur 20`;
+ document.getElementById("progressFill").style.width=pct+"%";
+ const all=completed===20;document.getElementById("ultimate").classList.toggle("unlocked",all);
+ document.getElementById("ultimateText").textContent=all?"Bravo ! Tu as terminé ton Bingo 2027 : ton épée est débloquée.":"Termine les 20 objectifs pour débloquer ton épée.";
+}
+document.getElementById("exportBtn").onclick=()=>{
+ const blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="sauvegarde-bingo-2027.json";a.click();URL.revokeObjectURL(a.href);
+};
+document.getElementById("importBtn").onclick=()=>document.getElementById("fileInput").click();
+document.getElementById("fileInput").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const data=JSON.parse(await f.text());if(!data.done||!data.counts)throw Error();state=data;save();alert("Sauvegarde importée !")}catch(err){alert("Ce fichier ne semble pas être une sauvegarde Bingo 2027 valide.")}e.target.value=""};
+document.getElementById("resetBtn").onclick=()=>{if(confirm("Réinitialiser tous tes objectifs et compteurs ? Cette action est définitive si tu n’as pas exporté de sauvegarde.")){state={done:{},counts:{hikes:0,restaurants:0}};save()}};
+if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}))}
+render();
+</script>
+</body></html>
