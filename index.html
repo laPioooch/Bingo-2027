@@ -69,6 +69,8 @@ h1{font-family:-apple-system,system-ui,sans-serif;font-style:normal;font-weight:
 dialog{background:rgba(30,30,42,.85)}
 .dock{margin:12px -6px 0;padding:18px 6px calc(env(safe-area-inset-bottom) + 8px);background:rgba(20,20,32,.55);border-radius:24px 24px 0 0}
 .dock #sword{max-width:none}
+body::before{filter:saturate(1.2) brightness(.85)}
+.top img{width:160px;height:135px;opacity:1;filter:saturate(1.5) brightness(1.2) drop-shadow(0 0 14px rgba(255,190,230,.7))}
 </style>
 </head>
 <body>
@@ -79,19 +81,20 @@ dialog{background:rgba(30,30,42,.85)}
 <div class="dock">
 <svg id="sword" viewBox="0 0 360 44" role="img" aria-label="Épée de progression">
  <defs>
-  <clipPath id="clip"><path d="M52 17L332 18.5L357 22L332 25.5L52 27Z"/></clipPath>
+  <clipPath id="clip"><path d="M80 17L332 18.5L357 22L332 25.5L80 27Z"/></clipPath>
   <linearGradient id="steel" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f1f4f6"/><stop offset=".49" stop-color="#8b949d"/><stop offset=".51" stop-color="#4a525b"/><stop offset="1" stop-color="#b9c1c8"/></linearGradient>
   <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff8dc"/><stop offset=".5" stop-color="#f0c96a"/><stop offset="1" stop-color="#b8862f"/></linearGradient>
   <radialGradient id="glow"><stop stop-color="#ffdc85" stop-opacity=".55"/><stop offset="1" stop-color="#ffdc85" stop-opacity="0"/></radialGradient>
  </defs>
  <ellipse id="aura" cx="205" cy="22" rx="175" ry="22" fill="url(#glow)"/>
- <path d="M52 17L332 18.5L357 22L332 25.5L52 27Z" fill="url(#steel)" opacity=".75"/>
- <rect id="light" x="52" y="10" width="0" height="24" fill="url(#gold)" clip-path="url(#clip)"/>
- <path d="M52 17L332 18.5L357 22L332 25.5L52 27ZM55 22H338" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width=".6"/>
- <rect x="11" y="19" width="35" height="6" rx="1.5" fill="#2a211d"/>
- <path d="M16 19l4 6M23 19l4 6M30 19l4 6M37 19l4 6" stroke="#6d5a4c" stroke-width="1"/>
- <circle cx="8" cy="22" r="4.5" fill="url(#steel)"/>
- <path d="M45 6Q49 4 53 6L51 18V26L53 38Q49 40 45 38L47 26V18Z" fill="url(#steel)"/>
+ <path d="M80 17L332 18.5L357 22L332 25.5L80 27Z" fill="url(#steel)" opacity=".75"/>
+ <rect id="light" x="80" y="10" width="0" height="24" fill="url(#gold)" clip-path="url(#clip)"/>
+ <path d="M80 17L332 18.5L357 22L332 25.5L80 27ZM84 22H338" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width=".6"/>
+ <path d="M13 27C26 13 38 15 48 19S66 21 74 19V25C66 27 56 27 46 25S26 24 17 32Z" fill="#3a241c" stroke="#d9c089" stroke-width=".8"/>
+ <path d="M26 19l6 6M37 17l5 8M49 20l4 6M60 21l3 5" stroke="#b9945a" stroke-width=".9"/>
+ <path d="M15 28C8 36 1 33 3 27C5 22 11 23 15 24Q19 28 15 28Z" fill="url(#steel)"/>
+ <path d="M70 22C73 13 80 7 94 5C86 10 82 15 82 19V25C82 29 86 34 94 39C80 37 73 31 70 22Z" fill="url(#steel)" stroke="#d9c089" stroke-width=".7"/>
+ <ellipse cx="77" cy="22" rx="3.5" ry="2.5" fill="#2f8f9d"/>
  <circle class="spark" cx="120" cy="12" r="1.2"/><circle class="spark" cx="215" cy="32" r="1.5" style="animation-delay:.6s"/><circle class="spark" cx="300" cy="11" r="1.2" style="animation-delay:1.2s"/>
 </svg>
 <p class="score" id="score" aria-live="polite"></p>
@@ -158,7 +161,7 @@ function render(){
   const open=col===5;
   board.append(el("div","reward"+(open?" open":""),`<span>${open?"🎁":"🔒"}</span>${reward}`));
  });
- $("light").setAttribute("width",305*n/20);
+ $("light").setAttribute("width",277*n/20);
  $("score").textContent=`${n}/20 objectifs, ${n*5} %`;
  $("sword").classList.toggle("awake",n===20);
  if(last!==null&&n>last&&n%5===0){const s=$("sword");s.classList.remove("flash");s.getBoundingClientRect();s.classList.add("flash")}
