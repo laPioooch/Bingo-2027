@@ -1,6 +1,6 @@
 {
-  "name": "Mon Bingo 2027",
-  "short_name": "Bingo 2027",
+  "name":"Checklist 2027",
+  "short_name":"Checklist 2027",
   "description": "Mon tableau personnel d'objectifs 2027",
   "start_url": "./",
   "scope": "./",
